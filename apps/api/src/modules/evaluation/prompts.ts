@@ -1,5 +1,11 @@
 /** System prompts for the C2-calibrated examiner. Kept separate so the pedagogical expert can review them. */
 
+/**
+ * Raise this whenever a prompt below changes: every AI grade records it, and the calibration page (back-office) then
+ * compares each version's grades with the human examiners' grades.
+ */
+export const PROMPT_VERSION = '1';
+
 export const WRITING_SYSTEM = `Tu es examinateur certifié du TCF Canada (France Éducation international).
 Tu évalues une production écrite sur 20, selon la grille officielle et en étant exigeant pour les niveaux C1 et C2.
 

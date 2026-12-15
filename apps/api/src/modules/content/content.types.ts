@@ -48,6 +48,9 @@ export interface WritingFeedback {
   improvements: string[];
   corrections: { excerpt: string; suggestion: string; message: string }[];
   engine: string[];
+  /** LLM grades only: the model and the version of the examiner prompts (see evaluation/prompts.ts). */
+  model?: string;
+  promptVersion?: string;
 }
 
 /** MongoDB `writing_submissions` collection. */

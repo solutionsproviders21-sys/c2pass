@@ -756,6 +756,15 @@ describe('human correction (Premium Pro)', () => {
     const after = await ctx.http.get(`/api/training/submissions/${sub.body.id}`).set(auth(s.token));
     expect(after.body.humanReview).toMatchObject({ score: 9 });
 
+    // Calibration: the AI's mark on the same copy is compared with the examiner's.
+    const ai = after.body.score as number;
+    expect(typeof ai).toBe('number');
+    const calibration = await ctx.http.get('/api/admin/calibration').set(auth(await adminToken(ctx)));
+    expect(calibration.status).toBe(200);
+    expect(calibration.body.overall.count).toBeGreaterThanOrEqual(1);
+    expect(calibration.body.widestGaps).toContainEqual(expect.objectContaining({ id: sub.body.id, ai, human: 9, grader: 'Métriques automatiques' }));
+    expect((await ctx.http.get('/api/admin/calibration').set(auth(teacher))).status).toBe(403);
+
     const free = await newStudent(ctx);
     const refused = await ctx.http.post('/api/training/writing').set(auth(free.token)).send({ questionId: 'EE-S2-T3', text: 'Texte', humanReview: true });
     expect(refused.status).toBe(402);

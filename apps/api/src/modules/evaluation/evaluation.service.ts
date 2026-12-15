@@ -11,7 +11,7 @@ import { PG } from '../../infra/tokens.js';
 import { ContentRepository } from '../content/content.repository.js';
 import type { AudioFileDoc, WritingFeedback, WritingSubmissionDoc } from '../content/content.types.js';
 import { LanguageToolClient, OpenAiClient, TextRazorClient, topicCoverage, type LanguageIssue, type Topic } from './providers.js';
-import { SPEAKING_SYSTEM, WRITING_SYSTEM, writingUserPrompt } from './prompts.js';
+import { PROMPT_VERSION, SPEAKING_SYSTEM, WRITING_SYSTEM, writingUserPrompt } from './prompts.js';
 
 export type EvaluatedListener = (e: { kind: 'writing' | 'speaking'; id: string; sessionId: string | null }) => Promise<void>;
 
@@ -28,6 +28,7 @@ export class EvaluationService implements OnModuleInit {
   private readonly languageTool: LanguageToolClient;
   private readonly llm: OpenAiClient;
   private readonly textRazor: TextRazorClient;
+  private readonly model: string;
   /** Topics of each prompt, computed once per question. */
   private readonly promptTopics = new Map<string, Topic[]>();
   private readonly listeners: EvaluatedListener[] = [];
@@ -42,6 +43,7 @@ export class EvaluationService implements OnModuleInit {
   ) {
     this.languageTool = new LanguageToolClient(config.LANGUAGETOOL_URL);
     this.llm = new OpenAiClient(config);
+    this.model = config.OPENAI_MODEL;
     this.textRazor = new TextRazorClient(config.TEXTRAZOR_API_KEY, config.TEXTRAZOR_URL);
   }
 
@@ -206,6 +208,8 @@ export class EvaluationService implements OnModuleInit {
           improvements: llm.improvements.length ? llm.improvements : base.improvements,
           corrections: [...llm.corrections, ...corrections].slice(0, 20),
           engine: [...engine, 'llm'],
+          model: this.model,
+          promptVersion: PROMPT_VERSION,
         };
       } catch (e) {
         this.logger.warn(`LLM grading unavailable, falling back to metrics: ${e instanceof Error ? e.message : e}`);
