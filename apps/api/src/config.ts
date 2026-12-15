@@ -14,6 +14,8 @@ const schema = z.object({
   /** 32-byte key, base64. Encrypts the candidate vault and TOTP secrets (AES-256-GCM). */
   VAULT_KEY: z.string().default('ZGV2LW9ubHktdmF1bHQta2V5LWNoYW5nZS1tZS0zMmI='),
   VAULT_KEY_ID: z.string().default('local-v1'),
+  /** Key rotation: the former keys, "id:base64key" separated by commas. Data they sealed is re-encrypted with VAULT_KEY at boot. */
+  VAULT_PREVIOUS_KEYS: optional,
   PUBLIC_WEB_URL: z.string().default('http://localhost:3000'),
   API_PUBLIC_URL: z.string().default('http://localhost:4000'),
   CORS_ORIGINS: z.string().default('http://localhost:3000'),
@@ -22,6 +24,8 @@ const schema = z.object({
   RATE_LIMIT_IN_TESTS: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
 
   STORAGE_DIR: z.string().default('./storage'),
+  /** FFmpeg re-encodes every uploaded audio file (recordings and listening documents). "off" stores files as uploaded. */
+  FFMPEG_PATH: z.string().default('ffmpeg'),
   S3_BUCKET: optional,
   S3_ENDPOINT: optional,
   S3_REGION: z.string().default('auto'),

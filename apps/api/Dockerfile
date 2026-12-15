@@ -12,6 +12,8 @@ RUN npm run build -w @c2pass/shared && npm run build -w @c2pass/api \
  && npm prune --omit=dev --workspace @c2pass/shared --workspace @c2pass/api
 
 FROM node:22-alpine
+# FFmpeg re-encodes candidate recordings and listening documents (cahier des charges §4.2).
+RUN apk add --no-cache ffmpeg
 ENV NODE_ENV=production PORT=4000
 WORKDIR /app
 COPY --from=build /app/node_modules node_modules

@@ -1,9 +1,10 @@
 import { createECDH, randomBytes } from 'node:crypto';
 import ece from 'http_ece';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { totpCode } from '../src/infra/crypto.js';
+import { Cipher, parseKeyList, totpCode } from '../src/infra/crypto.js';
+import { rekeyAll } from '../src/infra/key-rotation.js';
 import { RefundsService } from '../src/modules/billing/refunds.service.js';
-import { adminToken, auth, createTestApp, newStudent, setPlan, teacherToken, type TestContext } from './helpers.js';
+import { adminToken, audioSample, auth, createTestApp, hasFfmpeg, newStudent, setPlan, teacherToken, type TestContext } from './helpers.js';
 
 let ctx: TestContext;
 
@@ -255,10 +256,23 @@ describe('exam simulator', () => {
     }
     const eo = await ctx.http.post(`/api/simulator/sessions/${id}/next`).set(auth(s.token)).send({ index: 2 });
     expect(eo.body.current.skill).toBe('EO');
-    const upload = await ctx.http.post(`/api/simulator/sessions/${id}/audio`).set(auth(s.token))
+    const send = (audio: Buffer) => ctx.http.post(`/api/simulator/sessions/${id}/audio`).set(auth(s.token))
       .field('questionId', eo.body.current.questions[0].id).field('duration', '95')
-      .attach('audio', Buffer.from('fake-webm-audio'), { filename: 'rec.webm', contentType: 'audio/webm' });
+      .attach('audio', audio, { filename: 'rec.webm', contentType: 'audio/webm' });
+    if (hasFfmpeg) {
+      // FFmpeg refuses what is not audio, and a recording where nothing was heard.
+      expect((await send(Buffer.from('fake-webm-audio'))).body.error.code).toBe('invalid_audio');
+      expect((await send(audioSample('anullsrc=r=48000:cl=mono', 3))).body.error.code).toBe('silent_recording');
+    }
+    const upload = await send(hasFfmpeg ? audioSample('sine=f=220', 5) : Buffer.from('fake-webm-audio'));
     expect(upload.status).toBe(201);
+    if (hasFfmpeg) {
+      // Stored re-encoded (MP3), with the duration measured on the file rather than the one the browser sent.
+      const stored = await ctx.mongo.collection('audio_files').findOne({ sessionId: id });
+      expect(stored).toMatchObject({ contentType: 'audio/mpeg' });
+      expect(stored!.duration).toBeGreaterThan(4);
+      expect(stored!.duration).toBeLessThan(6);
+    }
     const done = await ctx.http.post(`/api/simulator/sessions/${id}/next`).set(auth(s.token)).send({ index: 3 });
     expect(done.body.status).toBe('completed');
 
@@ -711,6 +725,22 @@ describe('vault and GDPR', () => {
     expect(get.body.data.passportNumber).toBe('P01234567');
   });
 
+  it('rotates the vault key: former keys still open, and everything is moved to the new key', async () => {
+    const s = await newStudent(ctx);
+    await ctx.http.put('/api/me/vault').set(auth(s.token)).send({ passportNumber: 'P777' });
+    const { VAULT_KEY: oldKey, VAULT_KEY_ID: oldId } = ctx.config;
+    const newKey = randomBytes(32).toString('base64');
+    const rotated = new Cipher(newKey, 'rotated-v2', parseKeyList(`${oldId}:${oldKey}`));
+    expect((await rekeyAll(ctx.pool, rotated)).vaults).toBeGreaterThanOrEqual(1);
+    const { rows: [row] } = await ctx.pool.query('SELECT encrypted_data, iv, auth_tag, kms_key_id FROM candidate_vault WHERE user_id = $1', [s.id]);
+    expect(row.kms_key_id).toBe('rotated-v2');
+    expect(rotated.open({ ciphertext: row.encrypted_data, iv: row.iv, tag: row.auth_tag, keyId: row.kms_key_id }, s.id)).toContain('P777');
+    expect(await rekeyAll(ctx.pool, rotated)).toEqual({ vaults: 0, totp: 0 }); // nothing left on the former key
+    // And back, so the rest of the tests (which use the original key) still read the vaults.
+    await rekeyAll(ctx.pool, new Cipher(oldKey, oldId, { 'rotated-v2': newKey }));
+    expect((await ctx.http.get('/api/me/vault').set(auth(s.token))).body.data.passportNumber).toBe('P777');
+  });
+
   it('exports all personal data and erases the account', async () => {
     const s = await newStudent(ctx);
     await ctx.http.put('/api/me/vault').set(auth(s.token)).send({ passportNumber: 'P999' });
@@ -742,6 +772,15 @@ describe('human correction (Premium Pro)', () => {
     expect((await ctx.http.post(`/api/reviews/${review.id}`).set(auth(teacher)).send({ score: 9, comment: 'Argumentation trop courte : développez les deux points de vue.' })).status).toBe(201);
     const after = await ctx.http.get(`/api/training/submissions/${sub.body.id}`).set(auth(s.token));
     expect(after.body.humanReview).toMatchObject({ score: 9 });
+
+    // Calibration: the AI's mark on the same copy is compared with the examiner's.
+    const ai = after.body.score as number;
+    expect(typeof ai).toBe('number');
+    const calibration = await ctx.http.get('/api/admin/calibration').set(auth(await adminToken(ctx)));
+    expect(calibration.status).toBe(200);
+    expect(calibration.body.overall.count).toBeGreaterThanOrEqual(1);
+    expect(calibration.body.widestGaps).toContainEqual(expect.objectContaining({ id: sub.body.id, ai, human: 9, grader: 'Métriques automatiques' }));
+    expect((await ctx.http.get('/api/admin/calibration').set(auth(teacher))).status).toBe(403);
 
     const free = await newStudent(ctx);
     const refused = await ctx.http.post('/api/training/writing').set(auth(free.token)).send({ questionId: 'EE-S2-T3', text: 'Texte', humanReview: true });

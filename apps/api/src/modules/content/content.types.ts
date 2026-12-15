@@ -14,6 +14,8 @@ export interface QuestionDoc {
   transcript?: string | null;
   /** Storage key of the uploaded recording; without it the browser voice reads the transcript once. */
   audioKey?: string | null;
+  /** Length of the uploaded recording in seconds, measured by FFmpeg. */
+  audioDuration?: number | null;
   options?: string[];
   correctAnswer?: number;
   /** Why each wrong option is wrong (same order as `options`; empty for the correct one). */
@@ -46,6 +48,9 @@ export interface WritingFeedback {
   improvements: string[];
   corrections: { excerpt: string; suggestion: string; message: string }[];
   engine: string[];
+  /** LLM grades only: the model and the version of the examiner prompts (see evaluation/prompts.ts). */
+  model?: string;
+  promptVersion?: string;
 }
 
 /** MongoDB `writing_submissions` collection. */

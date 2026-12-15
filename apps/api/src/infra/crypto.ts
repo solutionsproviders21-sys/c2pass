@@ -15,12 +15,18 @@ export interface Sealed {
   keyId: string;
 }
 
-/** AES-256-GCM envelope used for the candidate vault and TOTP secrets. */
+/**
+ * AES-256-GCM envelope used for the candidate vault and TOTP secrets. Every sealed value records the id of its key
+ * (`kms_key_id`, cahier des charges §5.1), so the key can be rotated: the new key seals, the previous ones still open
+ * what they sealed until `rekey` has moved it to the new key.
+ */
 export class Cipher {
   private readonly key: Buffer;
-  constructor(base64Key: string, readonly keyId: string) {
-    this.key = Buffer.from(base64Key, 'base64');
-    if (this.key.length !== 32) throw new Error('Cipher key must be 32 bytes');
+  private readonly previous = new Map<string, Buffer>();
+
+  constructor(base64Key: string, readonly keyId: string, previousKeys: Record<string, string> = {}) {
+    this.key = toKey(base64Key);
+    for (const [id, k] of Object.entries(previousKeys)) if (id !== keyId) this.previous.set(id, toKey(k));
   }
 
   seal(plaintext: string, aad = ''): Sealed {
@@ -31,12 +37,42 @@ export class Cipher {
     return { ciphertext: ciphertext.toString('base64'), iv: iv.toString('base64'), tag: cipher.getAuthTag().toString('base64'), keyId: this.keyId };
   }
 
-  open(sealed: Omit<Sealed, 'keyId'>, aad = ''): string {
-    const decipher = createDecipheriv('aes-256-gcm', this.key, Buffer.from(sealed.iv, 'base64'));
+  /** Values sealed before key ids were recorded (no keyId) belong to the current key. */
+  open(sealed: Omit<Sealed, 'keyId'> & { keyId?: string | null }, aad = ''): string {
+    const key = !sealed.keyId || sealed.keyId === this.keyId ? this.key : this.previous.get(sealed.keyId);
+    if (!key) throw new Error(`Unknown vault key "${sealed.keyId}": add it to VAULT_PREVIOUS_KEYS`);
+    const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(sealed.iv, 'base64'));
     decipher.setAAD(Buffer.from(aad));
     decipher.setAuthTag(Buffer.from(sealed.tag, 'base64'));
     return Buffer.concat([decipher.update(Buffer.from(sealed.ciphertext, 'base64')), decipher.final()]).toString('utf8');
   }
+
+  /** Sealed with an older key: to be re-sealed with the current one. */
+  isStale(keyId: string | null | undefined) {
+    return !!keyId && keyId !== this.keyId;
+  }
+
+  /** Re-seals a value under the current key. */
+  rekey(sealed: Sealed, aad = ''): Sealed {
+    return this.seal(this.open(sealed, aad), aad);
+  }
+}
+
+function toKey(base64Key: string) {
+  const key = Buffer.from(base64Key, 'base64');
+  if (key.length !== 32) throw new Error('Cipher key must be 32 bytes');
+  return key;
+}
+
+/** VAULT_PREVIOUS_KEYS: "id:base64key,id2:base64key". */
+export function parseKeyList(value: string | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const item of (value ?? '').split(',').map((v) => v.trim()).filter(Boolean)) {
+    const i = item.indexOf(':');
+    if (i <= 0) throw new Error('VAULT_PREVIOUS_KEYS: expected "id:base64key" items separated by commas');
+    out[item.slice(0, i)] = item.slice(i + 1);
+  }
+  return out;
 }
 
 // ---- TOTP (RFC 6238, SHA-1, 6 digits, 30 s) — compatible with Google Authenticator, Authy, 1Password ----

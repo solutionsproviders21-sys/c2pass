@@ -6,6 +6,7 @@ import type pg from 'pg';
 import { z } from 'zod';
 import { CurrentUser, Public, Roles, type AuthUser } from '../../common/auth.js';
 import { badRequest, conflict, notFound } from '../../common/errors.js';
+import { AUDIO, AudioEncoder, InvalidAudioError } from '../../infra/audio.js';
 import { audit } from '../../infra/audit.js';
 import { STORAGE, type Storage } from '../../infra/storage.js';
 import { PG } from '../../infra/tokens.js';
@@ -40,6 +41,7 @@ export class AdminController {
     @Inject(PG) private readonly pool: pg.Pool,
     @Inject(ContentRepository) private readonly content: ContentRepository,
     @Inject(STORAGE) private readonly storage: Storage,
+    @Inject(AUDIO) private readonly audio: AudioEncoder,
   ) {}
 
   @Get('stats')
@@ -187,10 +189,17 @@ export class AdminController {
     if (!file?.buffer?.length || !file.mimetype.startsWith('audio/')) throw badRequest('invalid_audio', 'Fichier audio attendu (MP3, OGG, WAV)');
     const q = await this.content.byId(id);
     if (!q || q.skill !== 'CO') throw notFound('Question CO');
+    let audio;
+    try {
+      audio = await this.audio.encode(file.buffer, file.mimetype, 'listening');
+    } catch (e) {
+      if (e instanceof InvalidAudioError) throw badRequest('invalid_audio', 'Fichier audio illisible (MP3, OGG, WAV, M4A attendus)');
+      throw e;
+    }
     const key = `questions/${id}`;
-    await this.storage.put(key, file.buffer, file.mimetype);
-    await this.content.questions.updateOne({ _id: id }, { $set: { audioKey: key, updatedAt: new Date() } });
-    return { id, audioKey: key };
+    await this.storage.put(key, audio.data, audio.contentType);
+    await this.content.questions.updateOne({ _id: id }, { $set: { audioKey: key, audioDuration: audio.duration, updatedAt: new Date() } });
+    return { id, audioKey: key, duration: audio.duration, encoded: audio.encoded };
   }
 }
 

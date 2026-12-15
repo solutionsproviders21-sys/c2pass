@@ -1,6 +1,6 @@
 'use client';
 
-import { BarChart3, ClipboardCheck, FileQuestion, LayoutDashboard, MapPin, Receipt, ScrollText, ShieldAlert, ShieldCheck, Ticket, Users } from 'lucide-react';
+import { BarChart3, ClipboardCheck, Gauge, FileQuestion, LayoutDashboard, MapPin, Receipt, ScrollText, ShieldAlert, ShieldCheck, Ticket, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Shell, type NavItem } from '@/components/app-shell';
 import { RequireAuth } from '@/components/require-auth';
@@ -11,6 +11,7 @@ const ADMIN_NAV: NavItem[] = [
   { href: '/admin/centres', label: 'Centres & statuts', icon: MapPin },
   { href: '/admin/questions', label: 'Banque de questions', icon: FileQuestion },
   { href: '/admin/corrections', label: 'Corrections humaines', icon: ClipboardCheck },
+  { href: '/admin/calibrage', label: 'Calibrage de l’IA', icon: Gauge },
   { href: '/admin/utilisateurs', label: 'Utilisateurs', icon: Users },
   { href: '/admin/beta', label: 'Bêta & liste d’attente', icon: Ticket },
   { href: '/admin/paiements', label: 'Paiements & remboursements', icon: Receipt },
