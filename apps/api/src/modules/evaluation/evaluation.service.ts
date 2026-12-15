@@ -3,7 +3,9 @@ import { analyseWriting, cefrFromTwenty, EE_TASKS, EO_TASKS, heuristicWritingSco
 import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
 import { CONFIG, type Config } from '../../config.js';
+import { AUDIO, AudioEncoder, InvalidAudioError, SILENT_PEAK_DB } from '../../infra/audio.js';
 import { JOBS, type Jobs } from '../../infra/jobs.js';
+import { badRequest } from '../../common/errors.js';
 import { STORAGE, type Storage } from '../../infra/storage.js';
 import { PG } from '../../infra/tokens.js';
 import { ContentRepository } from '../content/content.repository.js';
@@ -36,6 +38,7 @@ export class EvaluationService implements OnModuleInit {
     @Inject(JOBS) private readonly jobs: Jobs,
     @Inject(STORAGE) private readonly storage: Storage,
     @Inject(ContentRepository) private readonly content: ContentRepository,
+    @Inject(AUDIO) private readonly audio: AudioEncoder,
   ) {
     this.languageTool = new LanguageToolClient(config.LANGUAGETOOL_URL);
     this.llm = new OpenAiClient(config);
@@ -79,19 +82,36 @@ export class EvaluationService implements OnModuleInit {
   }
 
   async submitSpeaking(input: { userId: string; sessionId: string | null; questionId: string; task: number; audio: Buffer; contentType: string; duration: number | null; tier: AiTier; humanReview: boolean }) {
+    const file = await this.encodeRecording(input.audio, input.contentType);
     const id = randomUUID();
     const key = `recordings/${input.userId}/${id}`;
-    await this.storage.put(key, input.audio, input.contentType);
+    await this.storage.put(key, file.data, file.contentType);
     if (input.sessionId) await this.content.audios.deleteMany({ sessionId: input.sessionId, questionId: input.questionId });
     const doc: AudioFileDoc = {
       _id: id, userId: input.userId, sessionId: input.sessionId, questionId: input.questionId, task: input.task,
-      key, contentType: input.contentType, duration: input.duration, transcription: null, aiScore: null, feedback: null,
+      key, contentType: file.contentType, duration: file.duration ?? input.duration, transcription: null, aiScore: null, feedback: null,
       tier: input.tier, status: 'pending', humanReview: null, createdAt: new Date(),
     };
     await this.content.audios.insertOne(doc);
     if (input.humanReview) await this.requestHumanReview(id, 'speaking', input.userId);
     await this.jobs.enqueue('evaluate.speaking', { id });
     return doc;
+  }
+
+  /** FFmpeg: one format for storage, playback and speech recognition; empty or silent recordings are refused before they cost a quota or an evaluation. */
+  private async encodeRecording(data: Buffer, contentType: string) {
+    let file;
+    try {
+      file = await this.audio.encode(data, contentType, 'recording');
+    } catch (e) {
+      if (e instanceof InvalidAudioError) throw badRequest('invalid_audio', 'Enregistrement illisible : recommencez, ou envoyez un fichier audio enregistré avec votre téléphone.');
+      throw e;
+    }
+    if (file.peakDb !== null && file.peakDb < SILENT_PEAK_DB) {
+      throw badRequest('silent_recording', 'Aucun son n’a été capté : vérifiez que le micro est branché, autorisé et non coupé, puis recommencez.');
+    }
+    if (file.duration !== null && file.duration < 1) throw badRequest('recording_too_short', 'Enregistrement trop court : parlez au moins quelques secondes.');
+    return file;
   }
 
   async evaluateWriting(id: string) {

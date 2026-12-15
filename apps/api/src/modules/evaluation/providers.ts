@@ -131,7 +131,7 @@ export class OpenAiClient {
 
   async transcribe(audio: Buffer, contentType: string): Promise<string> {
     const form = new FormData();
-    const ext = contentType.includes('ogg') ? 'ogg' : contentType.includes('mp4') || contentType.includes('m4a') ? 'm4a' : contentType.includes('wav') ? 'wav' : 'webm';
+    const ext = contentType.includes('mpeg') ? 'mp3' : contentType.includes('ogg') ? 'ogg' : contentType.includes('mp4') || contentType.includes('m4a') ? 'm4a' : contentType.includes('wav') ? 'wav' : 'webm';
     form.append('file', new Blob([new Uint8Array(audio)], { type: contentType }), `recording.${ext}`);
     form.append('model', this.cfg.OPENAI_TRANSCRIBE_MODEL);
     form.append('language', 'fr');

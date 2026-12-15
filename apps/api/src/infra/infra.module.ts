@@ -2,6 +2,7 @@ import { Global, Inject, Module, type OnApplicationShutdown } from '@nestjs/comm
 import { MongoClient, type Db } from 'mongodb';
 import type pg from 'pg';
 import { CONFIG, loadConfig, type Config } from '../config.js';
+import { AUDIO, AudioEncoder, findFfmpeg } from './audio.js';
 import { Cipher } from './crypto.js';
 import { createPool } from './database.js';
 import { BullJobs, InlineJobs, JOBS, type Jobs } from './jobs.js';
@@ -29,6 +30,7 @@ const mongoClients = new WeakMap<Db, MongoClient>();
     },
     { provide: Cipher, inject: [CONFIG], useFactory: (c: Config) => new Cipher(c.VAULT_KEY, c.VAULT_KEY_ID) },
     { provide: NOTIFIER, inject: [CONFIG], useFactory: (c: Config) => (c.NOTIFICATIONS_MODE === 'live' ? new LiveNotifier(c) : new ConsoleNotifier()) },
+    { provide: AUDIO, inject: [CONFIG], useFactory: async (c: Config) => new AudioEncoder(await findFfmpeg(c.FFMPEG_PATH)) },
     { provide: PUSH, inject: [PG, CONFIG], useFactory: (pool: pg.Pool, c: Config) => new PushService(pool, c) },
     { provide: STORAGE, inject: [CONFIG], useFactory: (c: Config) => (c.S3_BUCKET
       ? new S3Storage(c.S3_BUCKET, { endpoint: c.S3_ENDPOINT, region: c.S3_REGION, accessKeyId: c.S3_ACCESS_KEY_ID, secretAccessKey: c.S3_SECRET_ACCESS_KEY })
@@ -39,7 +41,7 @@ const mongoClients = new WeakMap<Db, MongoClient>();
       useFactory: (c: Config): Jobs => (c.REDIS_URL ? new BullJobs(c.REDIS_URL, process.env.WORKERS !== 'off') : new InlineJobs()),
     },
   ],
-  exports: [CONFIG, PG, MONGO, Cipher, NOTIFIER, PUSH, STORAGE, JOBS],
+  exports: [CONFIG, PG, MONGO, Cipher, AUDIO, NOTIFIER, PUSH, STORAGE, JOBS],
 })
 export class InfraModule implements OnApplicationShutdown {
   constructor(

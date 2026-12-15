@@ -469,6 +469,8 @@ function SpeakingTask({ sessionId, question: q, onDone }: { sessionId: string; q
   const rec = useRecorder(task.seconds);
   const action = useAction();
   const uploaded = useRef(false);
+  const code = (action.error as { code?: string } | null)?.code;
+  const unusable = code === 'silent_recording' || code === 'recording_too_short' || code === 'invalid_audio';
 
   useEffect(() => {
     if (phase !== 'prep') return;
@@ -532,8 +534,10 @@ function SpeakingTask({ sessionId, question: q, onDone }: { sessionId: string; q
         )}
         {phase === 'uploading' && action.busy && <Spinner label="Envoi de l’enregistrement…" />}
         <ErrorNotice error={action.error} />
-        {phase === 'uploading' && !action.busy && action.error && rec.blob && (
-          <Button className="mt-3" variant="secondary" onClick={() => void upload(rec.blob!, rec.elapsed)}>Renvoyer l’enregistrement</Button>
+        {phase === 'uploading' && !action.busy && action.error && rec.blob && (unusable
+          // Nothing was heard (muted or unplugged microphone): sending the same file again would fail again.
+          ? <Button className="mt-3" variant="secondary" onClick={() => { uploaded.current = false; rec.reset(); setPhase('recording'); void rec.start(); }}><Mic className="h-4 w-4" />Recommencer l’enregistrement</Button>
+          : <Button className="mt-3" variant="secondary" onClick={() => void upload(rec.blob!, rec.elapsed)}>Renvoyer l’enregistrement</Button>
         )}
       </div>
     </Card>

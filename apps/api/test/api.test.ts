@@ -3,7 +3,7 @@ import ece from 'http_ece';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { totpCode } from '../src/infra/crypto.js';
 import { RefundsService } from '../src/modules/billing/refunds.service.js';
-import { adminToken, auth, createTestApp, newStudent, setPlan, teacherToken, type TestContext } from './helpers.js';
+import { adminToken, audioSample, auth, createTestApp, hasFfmpeg, newStudent, setPlan, teacherToken, type TestContext } from './helpers.js';
 
 let ctx: TestContext;
 
@@ -255,10 +255,23 @@ describe('exam simulator', () => {
     }
     const eo = await ctx.http.post(`/api/simulator/sessions/${id}/next`).set(auth(s.token)).send({ index: 2 });
     expect(eo.body.current.skill).toBe('EO');
-    const upload = await ctx.http.post(`/api/simulator/sessions/${id}/audio`).set(auth(s.token))
+    const send = (audio: Buffer) => ctx.http.post(`/api/simulator/sessions/${id}/audio`).set(auth(s.token))
       .field('questionId', eo.body.current.questions[0].id).field('duration', '95')
-      .attach('audio', Buffer.from('fake-webm-audio'), { filename: 'rec.webm', contentType: 'audio/webm' });
+      .attach('audio', audio, { filename: 'rec.webm', contentType: 'audio/webm' });
+    if (hasFfmpeg) {
+      // FFmpeg refuses what is not audio, and a recording where nothing was heard.
+      expect((await send(Buffer.from('fake-webm-audio'))).body.error.code).toBe('invalid_audio');
+      expect((await send(audioSample('anullsrc=r=48000:cl=mono', 3))).body.error.code).toBe('silent_recording');
+    }
+    const upload = await send(hasFfmpeg ? audioSample('sine=f=220', 5) : Buffer.from('fake-webm-audio'));
     expect(upload.status).toBe(201);
+    if (hasFfmpeg) {
+      // Stored re-encoded (MP3), with the duration measured on the file rather than the one the browser sent.
+      const stored = await ctx.mongo.collection('audio_files').findOne({ sessionId: id });
+      expect(stored).toMatchObject({ contentType: 'audio/mpeg' });
+      expect(stored!.duration).toBeGreaterThan(4);
+      expect(stored!.duration).toBeLessThan(6);
+    }
     const done = await ctx.http.post(`/api/simulator/sessions/${id}/next`).set(auth(s.token)).send({ index: 3 });
     expect(done.body.status).toBe('completed');
 

@@ -1,4 +1,8 @@
 import 'reflect-metadata';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import type { Db } from 'mongodb';
@@ -104,4 +108,21 @@ export async function adminToken(ctx: TestContext) {
 export async function teacherToken(ctx: TestContext) {
   const { rows: [u] } = await ctx.pool.query<{ id: string }>(`SELECT id FROM users WHERE email = 'correcteur@c2pass.cm'`);
   return signAccessToken(ctx.config.JWT_SECRET, { sub: u.id, role: 'teacher' });
+}
+
+/** FFmpeg is installed on this machine (it is in the API's Docker image). */
+export const hasFfmpeg = (() => {
+  try {
+    execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+/** A short WebM/Opus file, as a browser's MediaRecorder makes, from an FFmpeg test source (sine tone, silence…). */
+export function audioSample(source: string, seconds: number) {
+  const file = join(mkdtempSync(join(tmpdir(), 'c2pass-audio-')), 'sample.webm');
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', source, '-t', String(seconds), '-c:a', 'libopus', file]);
+  return readFileSync(file);
 }

@@ -22,6 +22,8 @@ const schema = z.object({
   RATE_LIMIT_IN_TESTS: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
 
   STORAGE_DIR: z.string().default('./storage'),
+  /** FFmpeg re-encodes every uploaded audio file (recordings and listening documents). "off" stores files as uploaded. */
+  FFMPEG_PATH: z.string().default('ffmpeg'),
   S3_BUCKET: optional,
   S3_ENDPOINT: optional,
   S3_REGION: z.string().default('auto'),
