@@ -14,6 +14,8 @@ const schema = z.object({
   /** 32-byte key, base64. Encrypts the candidate vault and TOTP secrets (AES-256-GCM). */
   VAULT_KEY: z.string().default('ZGV2LW9ubHktdmF1bHQta2V5LWNoYW5nZS1tZS0zMmI='),
   VAULT_KEY_ID: z.string().default('local-v1'),
+  /** Key rotation: the former keys, "id:base64key" separated by commas. Data they sealed is re-encrypted with VAULT_KEY at boot. */
+  VAULT_PREVIOUS_KEYS: optional,
   PUBLIC_WEB_URL: z.string().default('http://localhost:3000'),
   API_PUBLIC_URL: z.string().default('http://localhost:4000'),
   CORS_ORIGINS: z.string().default('http://localhost:3000'),

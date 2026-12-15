@@ -84,11 +84,11 @@ export class AccountController {
 
   @Get('vault')
   async vault(@CurrentUser() user: AuthUser, @Req() req: Request) {
-    const { rows: [v] } = await this.pool.query<{ encrypted_data: string; iv: string; auth_tag: string; updated_at: Date }>(
-      'SELECT encrypted_data, iv, auth_tag, updated_at FROM candidate_vault WHERE user_id = $1', [user.id]);
+    const { rows: [v] } = await this.pool.query<{ encrypted_data: string; iv: string; auth_tag: string; kms_key_id: string | null; updated_at: Date }>(
+      'SELECT encrypted_data, iv, auth_tag, kms_key_id, updated_at FROM candidate_vault WHERE user_id = $1', [user.id]);
     if (!v) return { data: {}, updatedAt: null };
     await audit(this.pool, { userId: user.id, actorId: user.id, action: 'vault.read', ip: clientIp(req) });
-    const data = JSON.parse(this.cipher.open({ ciphertext: v.encrypted_data, iv: v.iv, tag: v.auth_tag }, user.id));
+    const data = JSON.parse(this.cipher.open({ ciphertext: v.encrypted_data, iv: v.iv, tag: v.auth_tag, keyId: v.kms_key_id }, user.id));
     return { data, updatedAt: v.updated_at };
   }
 

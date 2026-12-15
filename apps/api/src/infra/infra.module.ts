@@ -3,7 +3,8 @@ import { MongoClient, type Db } from 'mongodb';
 import type pg from 'pg';
 import { CONFIG, loadConfig, type Config } from '../config.js';
 import { AUDIO, AudioEncoder, findFfmpeg } from './audio.js';
-import { Cipher } from './crypto.js';
+import { Cipher, parseKeyList } from './crypto.js';
+import { KeyRotation } from './key-rotation.js';
 import { createPool } from './database.js';
 import { BullJobs, InlineJobs, JOBS, type Jobs } from './jobs.js';
 import { ConsoleNotifier, LiveNotifier, NOTIFIER } from './notifier.js';
@@ -16,6 +17,7 @@ const mongoClients = new WeakMap<Db, MongoClient>();
 @Global()
 @Module({
   providers: [
+    KeyRotation,
     { provide: CONFIG, useFactory: () => loadConfig() },
     { provide: PG, inject: [CONFIG], useFactory: (c: Config) => createPool(c.DATABASE_URL) },
     {
@@ -28,7 +30,7 @@ const mongoClients = new WeakMap<Db, MongoClient>();
         return db;
       },
     },
-    { provide: Cipher, inject: [CONFIG], useFactory: (c: Config) => new Cipher(c.VAULT_KEY, c.VAULT_KEY_ID) },
+    { provide: Cipher, inject: [CONFIG], useFactory: (c: Config) => new Cipher(c.VAULT_KEY, c.VAULT_KEY_ID, parseKeyList(c.VAULT_PREVIOUS_KEYS)) },
     { provide: NOTIFIER, inject: [CONFIG], useFactory: (c: Config) => (c.NOTIFICATIONS_MODE === 'live' ? new LiveNotifier(c) : new ConsoleNotifier()) },
     { provide: AUDIO, inject: [CONFIG], useFactory: async (c: Config) => new AudioEncoder(await findFfmpeg(c.FFMPEG_PATH)) },
     { provide: PUSH, inject: [PG, CONFIG], useFactory: (pool: pg.Pool, c: Config) => new PushService(pool, c) },

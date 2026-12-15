@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { base32Decode, base32Encode, Cipher, totpCode, verifyTotp } from './crypto.js';
+import { base32Decode, base32Encode, Cipher, parseKeyList, totpCode, verifyTotp } from './crypto.js';
 
 describe('crypto', () => {
   it('round-trips AES-256-GCM and rejects tampering', () => {
@@ -7,6 +7,19 @@ describe('crypto', () => {
     const sealed = c.seal('{"passport":"P01234567"}', 'user-1');
     expect(c.open(sealed, 'user-1')).toContain('P01234567');
     expect(() => c.open(sealed, 'user-2')).toThrow();
+  });
+
+  it('opens values sealed with a former key and re-seals them with the current one', () => {
+    const k1 = Buffer.alloc(32, 1).toString('base64');
+    const before = new Cipher(k1, 'k1').seal('secret', 'u');
+    const after = new Cipher(Buffer.alloc(32, 2).toString('base64'), 'k2', parseKeyList(`k1:${k1}`));
+    expect(after.open(before, 'u')).toBe('secret');
+    expect(after.isStale(before.keyId)).toBe(true);
+    const moved = after.rekey(before, 'u');
+    expect(moved.keyId).toBe('k2');
+    expect(after.open(moved, 'u')).toBe('secret');
+    expect(() => new Cipher(k1, 'k3').open(moved, 'u')).toThrow(/VAULT_PREVIOUS_KEYS/);
+    expect(() => parseKeyList('nocolon')).toThrow();
   });
 
   it('matches the RFC 6238 SHA-1 test vector', () => {
