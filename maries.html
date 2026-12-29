@@ -1,39 +1,608 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Espace des mariés</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-@font-face{font-family:Scr;src:url(script.woff2)}@font-face{font-family:Ser;src:url(serif.woff2)}@font-face{font-family:Jo;src:url(jost.woff2)}@font-face{font-family:Jo;font-weight:500;src:url(jost5.woff2)}
-:root{--em:#0d3b2e;--deep:#08261e;--ink:#16231e;--pa:#fbfaf6;--gold:#8f6a2c;--foil:#d9b87a;--line:#ddd6c6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--pa);color:var(--ink);font:17px/1.6 Jo,Avenir,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Ser,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(36px,8.5vw,52px)}
-.nm{font-family:Scr,"Snell Roundhand",cursive;font-weight:400;line-height:1.05;word-spacing:-.22em;overflow-wrap:anywhere}
-p{margin:0}img{max-width:100%;display:block}[hidden]{display:none!important}
-.band{padding:clamp(68px,12vw,120px) max(6vw,24px)}.in{max-width:900px;margin:auto}
-button,.btn{font:500 16px/1.2 Jo,sans-serif;min-height:50px;padding:15px 28px;border:0;border-radius:2px;background:var(--em);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-:focus-visible{outline:2px solid var(--foil);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face {
+  font-family: Scr;
+  src: url(script.woff2);
+}
+@font-face {
+  font-family: Ser;
+  src: url(serif.woff2);
+}
+@font-face {
+  font-family: Jo;
+  src: url(jost.woff2);
+}
+@font-face {
+  font-family: Jo;
+  font-weight: 500;
+  src: url(jost5.woff2);
+}
+:root {
+  --em:#0d3b2e;
+  --deep:#08261e;
+  --ink:#16231e;
+  --pa:#fbfaf6;
+  --gold:#8f6a2c;
+  --foil:#d9b87a;
+  --line:#ddd6c6;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  color-scheme: light;
+  background: var(--pa);
+  color: var(--ink);
+  font:
+    17px/1.6 Jo,
+    Avenir,
+    "Segoe UI",
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family:
+    Ser,
+    Georgia,
+    serif;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 36px;
+  font-size: clamp(36px, 8.5vw, 52px);
+}
+.nm {
+  font-family:
+    Scr,
+    "Snell Roundhand",
+    cursive;
+  font-weight: 400;
+  line-height: 1.05;
+  word-spacing: -.22em;
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 0;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+.band {
+  padding: 68px 24px;
+  padding: clamp(68px, 12vw, 120px) max(6vw, 24px);
+}
+.in {
+  max-width: 900px;
+  margin: auto;
+}
+button,
+.btn {
+  font: 500 16px/1.2 Jo, sans-serif;
+  min-height: 50px;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--em);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.ghost {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--foil);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style><script>window.onerror=function(m,f){if(window.__bad||(f&&f.indexOf(location.host)<0))return;window.__bad=1;var d=document.createElement('p');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;margin:0;padding:14px 18px;background:#a3271d;color:#fff;font:16px sans-serif';d.textContent='Cette page ne marche pas bien sur ce navigateur. Mettez Chrome à jour, puis ouvrez de nouveau le lien.';document.body.appendChild(d)}</script><style>dialog.pf:not([open]) { display: none }
+dialog.pf[open] { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; box-shadow: 0 0 0 200vmax #04150fcc }
+@supports not (aspect-ratio: 1) { .row > * + *, #gl .ac > * + *, #fl > * + * { margin-left: 10px } #gl .mo > *, .sw i { margin: 0 8px 8px 0 } #stp > * + * { margin-left: 12px } }
 </style></head><body>
-<style>dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,500px);max-width:100%;max-height:95dvh;color:var(--ink);background:var(--pa);overflow:auto}dialog::backdrop{background:#04150fcc}@media(min-width:620px){dialog{margin:auto}}
-dialog>div,dialog form{padding:30px 24px 32px}dialog h2{font-size:34px;padding-right:46px}.x{position:absolute;right:10px;top:14px;width:46px;height:46px;min-height:0;padding:0;background:none;color:var(--ink);font-size:28px}
-label,legend{font-weight:500;display:block;margin:18px 0 6px;padding:0}input:not([type=radio]):not([type=file]),select{width:100%;font:16px Jo,sans-serif;padding:13px;border:1px solid #a9a18e;border-radius:2px;background:#fff;color:var(--ink);min-height:50px}
-fieldset{border:0;padding:0;margin:20px 0 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin:0;border:1px solid #a9a18e;border-radius:2px;padding:12px 6px;text-align:center;cursor:pointer;background:#fff}.two input{position:absolute;opacity:0}.two label:has(:checked){background:var(--em);border-color:var(--em);color:#fff}.two label:has(:focus-visible){outline:2px solid var(--foil)}
-.full{width:100%;margin-top:14px}.nt{font-size:16px;margin-top:10px}#tk{margin:20px auto 8px;width:min(100%,350px);box-shadow:0 12px 34px #04150f55}
-#space{min-height:100vh}#space header{background:url(silk.jpg) center/cover var(--em);color:#fff;padding:40px 20px 34px}#space header div{max-width:920px;margin:auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}#space header button{background:#fffdf7;color:var(--deep)}
-#space section{padding:42px 20px;max-width:960px;margin:auto}#space section+section{border-top:1px solid var(--line)}#space h3{font-size:32px;margin-bottom:8px}
-#st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:34px}#st b{display:block;font:500 clamp(38px,10vw,58px)/1 Ser,serif;color:var(--em);font-variant-numeric:lining-nums}#st span{font-size:14px;line-height:1.3;display:block}
-.row{display:flex;gap:10px;margin-top:16px;align-items:end}.row>input{flex:1}.row label{margin:0;flex:1}.row button{padding-inline:20px}
-#gl{list-style:none;padding:0;margin:18px 0 0}#gl li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}#gl strong,#tb strong{font-weight:500}#gl small{display:block;font-size:14px}#gl button{min-height:44px;padding:8px 14px;font-size:15px}#gl .ac{display:flex;gap:8px;flex:none}#gl select{width:104px;min-height:44px;padding:8px}
-#tb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;margin-top:26px}#tb h4{font:500 24px/1.2 Ser,serif;margin:0;font-variant-numeric:lining-nums}#tb p{font-size:15px;line-height:1.45}#tb i{display:block;height:4px;background:var(--line);margin:8px 0 10px}#tb i::before{content:"";display:block;height:100%;width:var(--w);background:var(--gold)}
-#ck,#tm{margin-top:16px;padding:16px;font-weight:500;background:#1c6b45;color:#fff}#ck.no{background:#a3271d}#tm{background:#f0ebdf;color:var(--ink)}#fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 18px}#fc button,#fc .w{grid-column:1/-1}
-#stp{display:flex;align-items:center;gap:12px;margin-top:18px}#stp span{flex:1;font-weight:500}#stp button{width:50px;padding:0;font-size:24px}#stp b{font:500 34px/1 Ser,serif;min-width:44px;text-align:center;font-variant-numeric:lining-nums}
-#tb>div{border:1px solid var(--line);background:#fff;padding:14px}#tb .hd{display:grid;grid-template-columns:1fr 74px;gap:8px}#tb label{margin:0;font-size:14px}#tb input{padding:10px!important;min-height:46px!important}#tb .dl{min-height:44px;padding:6px 0;background:none;color:#8a2a20;font-size:15px}#tb{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:14px!important}
-#gate{min-height:100vh;background:var(--deep);color:#fff;padding:26px 20px 60px}#gate>div{max-width:520px;margin:auto}#gate h2{font-size:38px}#gate .two label{color:var(--ink)}#gate .two label:has(:checked){background:#d9b87a;border-color:#d9b87a;color:#16231e}#gate .cam{display:flex;align-items:center;justify-content:center;min-height:150px;margin-top:24px;background:#fffdf7;color:var(--deep);font:500 28px/1.2 Ser,serif;cursor:pointer;text-align:center;padding:20px}#gate .cam:has(:focus-visible){outline:3px solid var(--foil)}#gate .cam input{position:absolute;opacity:0;width:1px;height:1px}
-#gate #fk input{border-color:#fff}#fk button{background:#d9b87a;color:#16231e}#ck{font-size:19px;line-height:1.45;padding:24px!important;white-space:pre-line}#ck strong{display:block;font:500 34px/1.15 Ser,serif}#gc{margin:24px 0;font-size:18px}#lg{list-style:none;padding:0;margin:14px 0 26px;font-size:16px}#lg li{padding:9px 0;border-top:1px solid #ffffff33}
+<style>
+dialog {
+  border: 0;
+  padding: 0;
+  margin: auto auto 0;
+  width: 100%;
+  width: min(100%, 500px);
+  max-width: 100%;
+  max-height: 95vh;
+  max-height: 95dvh;
+  color: var(--ink);
+  background: var(--pa);
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #04150fcc;
+}
+@media (min-width: 620px) {
+  dialog {
+    margin: auto;
+  }
+}
+dialog > div,
+dialog form {
+  padding: 30px 24px 32px;
+}
+dialog h2 {
+  font-size: 34px;
+  padding-right: 46px;
+}
+.x {
+  position: absolute;
+  right: 10px;
+  top: 14px;
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 28px;
+}
+label,
+legend {
+  font-weight: 500;
+  display: block;
+  margin: 18px 0 6px;
+  padding: 0;
+}
+input:not([type=radio]):not([type=file]),
+select {
+  width: 100%;
+  font: 16px Jo, sans-serif;
+  padding: 13px;
+  border: 1px solid #a9a18e;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  min-height: 50px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.two label {
+  margin: 0;
+  border: 1px solid #a9a18e;
+  border-radius: 2px;
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+}
+.two input {
+  position: absolute;
+  opacity: 0;
+}
+.two label.on {
+  background: var(--em);
+  border-color: var(--em);
+  color: #fff;
+}
+.two label.fo {
+  outline: 2px solid var(--foil);
+}
+.full {
+  width: 100%;
+  margin-top: 14px;
+}
+.nt {
+  font-size: 16px;
+  margin-top: 10px;
+}
+#tk {
+  margin: 20px auto 8px;
+  width: 100%;
+  width: min(100%, 350px);
+  box-shadow: 0 12px 34px #04150f55;
+}
+#space {
+  min-height: 100vh;
+}
+#space header {
+  background: url(silk.jpg) center/cover var(--em);
+  color: #fff;
+  padding: 40px 20px 34px;
+}
+#space header div {
+  max-width: 920px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+}
+#space header button {
+  background: #fffdf7;
+  color: var(--deep);
+}
+#space section {
+  padding: 42px 20px;
+  max-width: 960px;
+  margin: auto;
+}
+#space section + section {
+  border-top: 1px solid var(--line);
+}
+#space h3 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+#st {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 34px;
+}
+#st b {
+  display: block;
+  font: 500 38px/1 Ser, serif;
+  font: 500 clamp(38px, 10vw, 58px)/1 Ser, serif;
+  color: var(--em);
+  font-variant-numeric: lining-nums;
+}
+#st span {
+  font-size: 14px;
+  line-height: 1.3;
+  display: block;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: end;
+}
+.row > input {
+  flex: 1;
+}
+.row label {
+  margin: 0;
+  flex: 1;
+}
+.row button {
+  padding-inline: 20px;
+}
+#gl {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+#gl li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+#gl strong,
+#tb strong {
+  font-weight: 500;
+}
+#gl small {
+  display: block;
+  font-size: 14px;
+}
+#gl button {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+#gl .ac {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+#gl select {
+  width: 104px;
+  min-height: 44px;
+  padding: 8px;
+}
+#tb {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 26px 18px;
+  margin-top: 26px;
+}
+#tb h4 {
+  font: 500 24px/1.2 Ser, serif;
+  margin: 0;
+  font-variant-numeric: lining-nums;
+}
+#tb p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+#tb i {
+  display: block;
+  height: 4px;
+  background: var(--line);
+  margin: 8px 0 10px;
+}
+#tb i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--w);
+  background: var(--gold);
+}
+#ck,
+#tm {
+  margin-top: 16px;
+  padding: 16px;
+  font-weight: 500;
+  background: #1c6b45;
+  color: #fff;
+}
+#ck.no {
+  background: #a3271d;
+}
+#tm {
+  background: #f0ebdf;
+  color: var(--ink);
+}
+#fc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0 18px;
+}
+#fc button,
+#fc .w {
+  grid-column: 1/-1;
+}
+#stp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+#stp span {
+  flex: 1;
+  font-weight: 500;
+}
+#stp button {
+  width: 50px;
+  padding: 0;
+  font-size: 24px;
+}
+#stp b {
+  font: 500 34px/1 Ser, serif;
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: lining-nums;
+}
+#tb > div {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 14px;
+}
+#tb .hd {
+  display: grid;
+  grid-template-columns: 1fr 74px;
+  gap: 8px;
+}
+#tb label {
+  margin: 0;
+  font-size: 14px;
+}
+#tb input {
+  padding: 10px !important;
+  min-height: 46px !important;
+}
+#tb .dl {
+  min-height: 44px;
+  padding: 6px 0;
+  background: none;
+  color: #8a2a20;
+  font-size: 15px;
+}
+#tb {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  gap: 14px !important;
+}
+#gate {
+  min-height: 100vh;
+  background: var(--deep);
+  color: #fff;
+  padding: 26px 20px 60px;
+}
+#gate > div {
+  max-width: 520px;
+  margin: auto;
+}
+#gate h2 {
+  font-size: 38px;
+}
+#gate .two label {
+  color: var(--ink);
+}
+#gate .two label.on {
+  background: #d9b87a;
+  border-color: #d9b87a;
+  color: #16231e;
+}
+#gate .cam {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  margin-top: 24px;
+  background: #fffdf7;
+  color: var(--deep);
+  font: 500 28px/1.2 Ser, serif;
+  cursor: pointer;
+  text-align: center;
+  padding: 20px;
+}
+#gate .cam.fo {
+  outline: 3px solid var(--foil);
+}
+#gate .cam input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+#gate #fk input {
+  border-color: #fff;
+}
+#fk button {
+  background: #d9b87a;
+  color: #16231e;
+}
+#ck {
+  font-size: 19px;
+  line-height: 1.45;
+  padding: 24px !important;
+  white-space: pre-line;
+}
+#ck strong {
+  display: block;
+  font: 500 34px/1.15 Ser, serif;
+}
+#gc {
+  margin: 24px 0;
+  font-size: 18px;
+}
+#lg {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 26px;
+  font-size: 16px;
+}
+#lg li {
+  padding: 9px 0;
+  border-top: 1px solid #ffffff33;
+}
 </style>
 <style>
-#gl li{align-items:flex-start;flex-wrap:wrap}#gl li>div:first-child{flex:1 1 190px}#gl select{width:130px}#gl details{flex-basis:100%}#gl summary{cursor:pointer;font-size:15px;padding:10px 0;color:var(--em)}#gl .mo{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}#gl .x2{position:static}
-#st{grid-template-columns:repeat(4,1fr)}#nw{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#1c6b45;color:#fff;padding:18px;font-weight:500;z-index:9;box-shadow:0 10px 30px #04150f66}#nt{position:sticky;top:0;background:#a3271d;color:#fff;padding:12px 20px;z-index:8}
-#fa2{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}#fa2 button{grid-column:1/-1}#fa2 select{width:130px}.sf{border:1px solid var(--line);background:#fff;padding:16px;margin-top:12px}.sf b{font:500 26px Ser,serif;letter-spacing:.12em;font-variant-numeric:lining-nums}#fl{display:flex;gap:8px;margin-top:20px;overflow-x:auto}#fl button{flex:none;min-height:44px;padding:8px 16px;background:none;color:inherit;box-shadow:inset 0 0 0 1px #a9a18e}#fl .on{background:var(--em);color:#fff}
+#gl li {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+#gl li > div:first-child {
+  flex: 1 1 190px;
+}
+#gl select {
+  width: 130px;
+}
+#gl details {
+  flex-basis: 100%;
+}
+#gl summary {
+  cursor: pointer;
+  font-size: 15px;
+  padding: 10px 0;
+  color: var(--em);
+}
+#gl .mo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+#gl .x2 {
+  position: static;
+}
+#st {
+  grid-template-columns: repeat(4, 1fr);
+}
+#nw {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 560px;
+  margin: auto;
+  background: #1c6b45;
+  color: #fff;
+  padding: 18px;
+  font-weight: 500;
+  z-index: 9;
+  box-shadow: 0 10px 30px #04150f66;
+}
+#nt {
+  position: sticky;
+  top: 0;
+  background: #a3271d;
+  color: #fff;
+  padding: 12px 20px;
+  z-index: 8;
+}
+#fa2 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-top: 16px;
+}
+#fa2 button {
+  grid-column: 1/-1;
+}
+#fa2 select {
+  width: 130px;
+}
+.sf {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 16px;
+  margin-top: 12px;
+}
+.sf b {
+  font: 500 26px Ser, serif;
+  letter-spacing: .12em;
+  font-variant-numeric: lining-nums;
+}
+#fl {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+#fl button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px #a9a18e;
+}
+#fl .on {
+  background: var(--em);
+  color: #fff;
+}
 </style>
 <p id="nt" role="status" hidden></p><p id="nw" role="status" hidden></p>
 <main id="space"><header><div><h2 id="tt">Espace des mariés</h2><a class="btn" style="background:#fffdf7;color:var(--deep)" id="vi" target="_blank" rel="noopener">Voir l’invitation</a></div></header>
@@ -42,37 +611,211 @@ fieldset{border:0;padding:0;margin:20px 0 0}.two{display:grid;grid-template-colu
 <section><h3>Plan de table</h3><p>Fixez le nombre de tables, donnez-leur un nom et un nombre de places. Un couple reste toujours ensemble.</p><div id="stp"><span>Nombre de tables</span><button type="button" class="ghost" id="tl" aria-label="Retirer la dernière table">−</button><b id="tn"></b><button type="button" class="ghost" id="tp" aria-label="Ajouter une table">+</button></div><div id="tb"></div><button class="full" id="ftb">Placer les invités automatiquement</button><p id="tm" role="status" hidden></p></section>
 <section><h3>Équipe d’accueil</h3><p>Deux personnes au maximum. Chacune reçoit son lien et son code, et scanne avec son propre téléphone.</p><form class="row" id="fs"><input id="sn" aria-label="Nom du contrôleur" placeholder="Nom et prénom" required maxlength="40"><button>Ajouter</button></form><div id="sl"></div></section>
 <section><h3>Modifier l’invitation</h3><form id="fc"><div><label for="ca">Premier prénom</label><input id="ca" required maxlength="24"></div><div><label for="cb">Second prénom</label><input id="cb" required maxlength="24"></div><div><label for="cd1">Date du mariage</label><input id="cd1" type="date" required></div><div><label for="cv">Ville</label><input id="cv" required maxlength="40"></div><div><label for="c1">Mairie</label><input id="c1" required maxlength="70"></div><div><label for="c2">Cérémonie religieuse</label><input id="c2" required maxlength="70"></div><div><label for="c3">Salle de réception</label><input id="c3" required maxlength="70"></div><button class="full">Enregistrer</button><p id="cm1" class="nt w" role="status"></p></form></section></div></main>
+<script>(function(){
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]}});
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);this.append.apply(this,arguments)};
+if(!HTMLImageElement.prototype.decode)HTMLImageElement.prototype.decode=function(){var i=this;return new Promise(function(r,x){if(i.complete)r();else{i.addEventListener('load',function(){r()});i.addEventListener('error',x)}})};
+if(!Array.prototype.flat)Object.defineProperty(Array.prototype,'flat',{value:function(){return [].concat.apply([],this)}});
+[].forEach.call(document.querySelectorAll('dialog'),function(d){if(d.showModal)return;d.className+=' pf';Object.defineProperty(d,'open',{get:function(){return d.hasAttribute('open')}});d.showModal=function(){d.setAttribute('open','')};d.close=function(){d.removeAttribute('open')}});
+function mark(){[].forEach.call(document.querySelectorAll('.two label'),function(l){var i=l.querySelector('input');if(i)l.classList.toggle('on',i.checked)})}
+document.addEventListener('change',mark);document.addEventListener('click',function(){setTimeout(mark,0)});document.addEventListener('reset',function(){setTimeout(mark,0)});setInterval(mark,700);mark();
+var s=document.getElementById('stage');function fit(){if(!s)return;var W=window.innerWidth,H=window.innerHeight,w=W/H>.62?H/2:Math.max(W,H/2);s.style.width=w+'px';s.style.height=w*2+'px';s.style.setProperty('--s',w/100+'px')}
+fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,250)});
+})();</script>
 <script src="api.js"></script>
-<script>{
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),tnm=t=>/^table/i.test(t)?t[0].toLowerCase()+t.slice(1):'table '+t;
-const KEY=(/[#&]k=([\w-]+)/.exec(location.hash)||[])[1]||'';
-let D=null,filt='tous',seen=null,busy=false;const base=location.href.split('#')[0].replace(/[^/]*$/,'');
-const inv=g=>base+'index.html?e='+encodeURIComponent(D.slug)+'#i='+g.tok,wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
-const invT=g=>`Bonjour ${g.n}, nous avons la joie de vous inviter à notre mariage.\n\nVoici votre invitation personnelle :\n${inv(g)}\n\nElle est à votre nom et ne fonctionne que sur un seul téléphone. Merci de ne pas la partager.\n\n${D.config.a} & ${D.config.b}`;
-const stfT=s=>`Bonjour ${s.n}, merci de nous aider à l'entrée de notre mariage.\n\nOuvrez ce lien le jour J pour scanner les billets :\n${base}accueil.html#k=${s.key}\n\nJe vous donne le code à 4 chiffres de vive voix.`;
-const LB={list:'Pas encore de réponse',ok:'Présent',wait:'Demande à valider',no:'Absent'},seats=t=>D.guests.filter(g=>g.s==='ok'&&g.tb===t).reduce((a,g)=>a+g.p,0);
-async function call(d,p={}){try{const r=await rpc('inv_admin',{p_key:KEY,p_do:d||null,p});$('nt').hidden=true;if(r.error==='acces'){$('no').hidden=false;$('yes').hidden=true;return r}if(r.error){$('nt').hidden=false;$('nt').textContent={deux:'Deux personnes au maximum à l’accueil. Retirez-en une d’abord.',nom:'Indiquez un nom.'}[r.error]||'La modification n’a pas été enregistrée.';return r}
- D=r;fresh();draw(!!d);return r}catch{$('nt').hidden=false;$('nt').textContent='Pas de connexion. '+(d?'La modification n’a pas été enregistrée.':'Nouvel essai dans quelques secondes.');return{error:'net'}}}
-function fresh(){const now=new Map(D.guests.filter(g=>g.at).map(g=>[g.id,g.at]));if(seen){const n=D.guests.filter(g=>g.at&&seen.get(g.id)!==g.at);if(n.length){const g=n.at(-1);$('nw').hidden=false;$('nw').textContent=(n.length>1?n.length+' nouvelles réponses, dont ':'Nouvelle réponse : ')+g.n+(g.s==='ok'?` sera présent (${g.p} place${g.p>1?'s':''}).`:g.s==='no'?' ne pourra pas venir.':' demande une invitation.');clearTimeout(fresh.t);fresh.t=setTimeout(()=>$('nw').hidden=true,9000)}}seen=now}
-const typing=()=>{const a=document.activeElement;return a&&/INPUT|SELECT/.test(a.tagName)&&a.closest('#gl,#tb')||document.querySelector('#gl details[open]')};
-function draw(force){const G=D.guests,S=f=>G.filter(f).reduce((a,g)=>a+g.p,0),C=k=>G.filter(g=>g.s===k).length;$('no').hidden=true;$('yes').hidden=false;$('tt').textContent=D.config.a+' & '+D.config.b;$('vi').href=base+'index.html?e='+encodeURIComponent(D.slug);
- $('st').innerHTML=[[S(g=>g.s==='ok'),'places confirmées'],[C('list'),'sans réponse'],[C('wait'),'à valider'],[S(g=>g.in),'déjà entrés']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
- $('fl').innerHTML=[['tous','Tous',G.length],['wait','À valider',C('wait')],['ok','Présents',C('ok')],['list','Sans réponse',C('list')],['no','Absents',C('no')]].map(([k,l,n])=>`<button type="button" data-f="${k}" class="${filt===k?'on':''}">${l} (${n})</button>`).join('');
- if(!force&&typing())return;const O={wait:0,ok:1,list:2,no:3};
- $('gl').innerHTML=G.filter(g=>filt==='tous'||g.s===filt).sort((a,b)=>O[a.s]-O[b.s]||a.id-b.id).map(g=>`<li><div><strong>${esc(g.n)}</strong><small>${LB[g.s]}${g.s==='ok'?`, ${g.p} place${g.p>1?'s':''}`:g.s==='list'?`, ${g.max} place${g.max>1?'s':''} au maximum`:''}${g.in?', entré à '+hm(g.in):''}${g.t?', '+esc(g.t):''}</small></div><div class="ac">${g.s==='wait'?`<button data-i="${g.id}" data-k="approve">Accepter</button><button class="ghost" data-i="${g.id}" data-k="remove">Refuser</button>`:g.s==='ok'?`<select data-i="${g.id}" aria-label="Table de ${esc(g.n)}"><option value="">Table ?</option>${D.tables.map(t=>`<option value="${t.id}"${t.id===g.tb?' selected':''}>${esc(t.n)}${seats(t.id)>=t.z?' (pleine)':''}</option>`).join('')}</select>`:g.s==='list'?`<a class="btn" style="min-height:44px;padding:8px 14px;font-size:15px" target="_blank" rel="noopener" href="${esc(wa(invT(g)))}">Envoyer</a>`:''}</div>${g.s==='wait'?'':`<details><summary>Options</summary><div class="mo">${g.used?'':`<button class="ghost" data-i="${g.id}" data-k="copy">Copier le lien</button><button class="ghost" data-i="${g.id}" data-k="max" data-m="${g.max>1?1:2}">Limiter à ${g.max>1?'1 place':'2 places'}</button>`}${g.used&&!g.in?`<button class="ghost" data-i="${g.id}" data-k="unlock">Nouveau lien (téléphone changé)</button>`:''}<button class="ghost" data-i="${g.id}" data-k="remove">Retirer</button></div></details>`}</li>`).join('')||'<li>Personne ici pour le moment.</li>';
- $('tn').textContent=D.tables.length;$('tl').disabled=!D.tables.length;$('tb').innerHTML=D.tables.map(t=>{const s=seats(t.id);return`<div><div class="hd"><label>Nom<input data-n="${t.id}" value="${esc(t.n)}" maxlength="40"></label><label>Places<input data-z="${t.id}" type="number" min="1" max="60" value="${t.z}"></label></div><p style="margin-top:10px">${s} sur ${t.z} places occupées${s>t.z?', trop pleine':''}</p><i style="--w:${Math.min(100,s/t.z*100)}%"></i><p>${G.filter(g=>g.s==='ok'&&g.tb===t.id).map(g=>esc(g.n)+(g.p>1?' + 1':'')).join('<br>')||'Aucun invité'}</p><button class="dl" data-d="${t.id}">Supprimer cette table</button></div>`}).join('');
- $('fs').hidden=D.staff.length>=2;$('sl').innerHTML=D.staff.map(s=>`<div class="sf"><strong>${esc(s.n)}</strong><p>Code secret : <b>${esc(s.pin)}</b>${s.locked?'<br>Bloqué après trop d’erreurs : retirez puis ajoutez cette personne.':''}</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(stfT(s)))}">Envoyer le lien</a><button class="ghost" data-s="${s.id}">Retirer</button></div></div>`).join('');
- if(!$('fc').contains(document.activeElement)){const c=D.config;$('ca').value=c.a;$('cb').value=c.b;$('cd1').value=c.d;$('cv').value=c.v;c.l.forEach((l,i)=>$('c'+(i+1)).value=l)}}
-$('fa2').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim(),dup=D.guests.some(g=>g.n.toLowerCase()===n.toLowerCase());const r=await call('add',{n,max:+$('am').value});if(!r.error){$('an').value='';if(dup){$('nt').hidden=false;$('nt').textContent='Attention : '+n+' est maintenant deux fois dans la liste.'}}};
-$('fl').onclick=e=>{const f=e.target.dataset.f;if(f){filt=f;draw(true)}};
-$('gl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const g=D.guests.find(g=>g.id===+b.dataset.i),k=b.dataset.k;if(k==='copy'){try{await navigator.clipboard.writeText(inv(g));b.textContent='Lien copié'}catch{b.textContent=inv(g)}return}if(k==='remove'&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toucher encore pour confirmer';return}call(k,{id:g.id,max:b.dataset.m})};
-$('gl').onchange=e=>{const s=e.target;if(s.tagName==='SELECT'){s.blur();call('seat',{id:+s.dataset.i,tb:s.value})}};
-const say=m=>{$('tm').hidden=false;$('tm').textContent=m};
-$('tp').onclick=()=>{let k=D.tables.length+1;while(D.tables.some(t=>t.n==='Table '+k))k++;call('table_add',{n:'Table '+k,z:D.tables.at(-1)?.z||8})};const del=async id=>{const t=D.tables.find(t=>t.id===id),n=seats(id),r=await call('table_del',{id});if(!r.error)say('« '+t.n+' » est retirée.'+(n?' '+n+(n>1?' places sont à replacer.':' place est à replacer.'):''))};
-$('tl').onclick=()=>D.tables.length&&del(D.tables.at(-1).id);$('tb').onclick=e=>{const d=e.target.dataset.d;if(d)del(+d)};
-$('tb').onchange=e=>{const i=e.target;if(i.dataset.n)call('table_set',{id:+i.dataset.n,n:i.value});else if(i.dataset.z)call('table_set',{id:+i.dataset.z,z:Math.max(1,Math.min(60,Math.round(+i.value)||8))})};
-$('ftb').onclick=async()=>{const r=await call('place');if(r.note)say((r.note.done?r.note.done+(r.note.done>1?' réponses placées. ':' réponse placée. '):'')+(r.note.miss?'Il manque '+r.note.miss+(r.note.miss>1?' places':' place')+' : ajoutez une table ou des places.':'Tous les invités confirmés ont une table.'))};
-$('fs').onsubmit=async e=>{e.preventDefault();const r=await call('staff_add',{n:$('sn').value});if(!r.error)$('sn').value=''};$('sl').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmer';return}call('staff_del',{id:+b.dataset.s})};
-$('fc').onsubmit=async e=>{e.preventDefault();const r=await call('config',{config:{a:$('ca').value.trim(),b:$('cb').value.trim(),d:$('cd1').value,v:$('cv').value.trim(),l:[1,2,3].map(i=>$('c'+i).value.trim())}});$('cm1').textContent=r.error?'':'C’est enregistré. Les invités voient déjà le changement.'};
-if(KEY)call();else $('no').hidden=false;setInterval(()=>{if(KEY&&!document.hidden)call()},7000);document.addEventListener('visibilitychange',()=>{if(KEY&&!document.hidden)call()});
-}</script></body></html>
+<script>
+{
+  let fresh2 = function() {
+    const now = new Map(D.guests.filter((g) => g.at).map((g) => [g.id, g.at]));
+    if (seen) {
+      const n = D.guests.filter((g) => g.at && seen.get(g.id) !== g.at);
+      if (n.length) {
+        const g = n.at(-1);
+        $("nw").hidden = false;
+        $("nw").textContent = (n.length > 1 ? n.length + " nouvelles réponses, dont " : "Nouvelle réponse : ") + g.n + (g.s === "ok" ? ` sera présent (${g.p} place${g.p > 1 ? "s" : ""}).` : g.s === "no" ? " ne pourra pas venir." : " demande une invitation.");
+        clearTimeout(fresh2.t);
+        fresh2.t = setTimeout(() => $("nw").hidden = true, 9e3);
+      }
+    }
+    seen = now;
+  }, draw2 = function(force) {
+    const G = D.guests, S = (f) => G.filter(f).reduce((a, g) => a + g.p, 0), C = (k) => G.filter((g) => g.s === k).length;
+    $("no").hidden = true;
+    $("yes").hidden = false;
+    $("tt").textContent = D.config.a + " & " + D.config.b;
+    $("vi").href = base + "index.html?e=" + encodeURIComponent(D.slug);
+    $("st").innerHTML = [[S((g) => g.s === "ok"), "places confirmées"], [C("list"), "sans réponse"], [C("wait"), "à valider"], [S((g) => g.in), "déjà entrés"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+    $("fl").innerHTML = [["tous", "Tous", G.length], ["wait", "À valider", C("wait")], ["ok", "Présents", C("ok")], ["list", "Sans réponse", C("list")], ["no", "Absents", C("no")]].map(([k, l, n]) => `<button type="button" data-f="${k}" class="${filt === k ? "on" : ""}">${l} (${n})</button>`).join("");
+    if (!force && typing()) return;
+    const O = { wait: 0, ok: 1, list: 2, no: 3 };
+    $("gl").innerHTML = G.filter((g) => filt === "tous" || g.s === filt).sort((a, b) => O[a.s] - O[b.s] || a.id - b.id).map((g) => `<li><div><strong>${esc(g.n)}</strong><small>${LB[g.s]}${g.s === "ok" ? `, ${g.p} place${g.p > 1 ? "s" : ""}` : g.s === "list" ? `, ${g.max} place${g.max > 1 ? "s" : ""} au maximum` : ""}${g.in ? ", entré à " + hm(g.in) : ""}${g.t ? ", " + esc(g.t) : ""}</small></div><div class="ac">${g.s === "wait" ? `<button data-i="${g.id}" data-k="approve">Accepter</button><button class="ghost" data-i="${g.id}" data-k="remove">Refuser</button>` : g.s === "ok" ? `<select data-i="${g.id}" aria-label="Table de ${esc(g.n)}"><option value="">Table ?</option>${D.tables.map((t) => `<option value="${t.id}"${t.id === g.tb ? " selected" : ""}>${esc(t.n)}${seats(t.id) >= t.z ? " (pleine)" : ""}</option>`).join("")}</select>` : g.s === "list" ? `<a class="btn" style="min-height:44px;padding:8px 14px;font-size:15px" target="_blank" rel="noopener" href="${esc(wa(invT(g)))}">Envoyer</a>` : ""}</div>${g.s === "wait" ? "" : `<details><summary>Options</summary><div class="mo">${g.used ? "" : `<button class="ghost" data-i="${g.id}" data-k="copy">Copier le lien</button><button class="ghost" data-i="${g.id}" data-k="max" data-m="${g.max > 1 ? 1 : 2}">Limiter à ${g.max > 1 ? "1 place" : "2 places"}</button>`}${g.used && !g.in ? `<button class="ghost" data-i="${g.id}" data-k="unlock">Nouveau lien (téléphone changé)</button>` : ""}<button class="ghost" data-i="${g.id}" data-k="remove">Retirer</button></div></details>`}</li>`).join("") || "<li>Personne ici pour le moment.</li>";
+    $("tn").textContent = D.tables.length;
+    $("tl").disabled = !D.tables.length;
+    $("tb").innerHTML = D.tables.map((t) => {
+      const s = seats(t.id);
+      return `<div><div class="hd"><label>Nom<input data-n="${t.id}" value="${esc(t.n)}" maxlength="40"></label><label>Places<input data-z="${t.id}" type="number" min="1" max="60" value="${t.z}"></label></div><p style="margin-top:10px">${s} sur ${t.z} places occupées${s > t.z ? ", trop pleine" : ""}</p><i style="--w:${Math.min(100, s / t.z * 100)}%"></i><p>${G.filter((g) => g.s === "ok" && g.tb === t.id).map((g) => esc(g.n) + (g.p > 1 ? " + 1" : "")).join("<br>") || "Aucun invité"}</p><button class="dl" data-d="${t.id}">Supprimer cette table</button></div>`;
+    }).join("");
+    $("fs").hidden = D.staff.length >= 2;
+    $("sl").innerHTML = D.staff.map((s) => `<div class="sf"><strong>${esc(s.n)}</strong><p>Code secret : <b>${esc(s.pin)}</b>${s.locked ? "<br>Bloqué après trop d’erreurs : retirez puis ajoutez cette personne." : ""}</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(stfT(s)))}">Envoyer le lien</a><button class="ghost" data-s="${s.id}">Retirer</button></div></div>`).join("");
+    if (!$("fc").contains(document.activeElement)) {
+      const c = D.config;
+      $("ca").value = c.a;
+      $("cb").value = c.b;
+      $("cd1").value = c.d;
+      $("cv").value = c.v;
+      c.l.forEach((l, i) => $("c" + (i + 1)).value = l);
+    }
+  };
+  var fresh = fresh2, draw = draw2;
+  const $ = (i) => document.getElementById(i), esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), hm = (t) => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), tnm = (t) => /^table/i.test(t) ? t[0].toLowerCase() + t.slice(1) : "table " + t;
+  const KEY = (/[#&]k=([\w-]+)/.exec(location.hash) || [])[1] || "";
+  let D = null, filt = "tous", seen = null, busy = false;
+  const base = location.href.split("#")[0].replace(/[^/]*$/, "");
+  const inv = (g) => base + "index.html?e=" + encodeURIComponent(D.slug) + "#i=" + g.tok, wa = (t) => "https://wa.me/?text=" + encodeURIComponent(t);
+  const invT = (g) => `Bonjour ${g.n}, nous avons la joie de vous inviter à notre mariage.
+
+Voici votre invitation personnelle :
+${inv(g)}
+
+Elle est à votre nom et ne fonctionne que sur un seul téléphone. Merci de ne pas la partager.
+
+${D.config.a} & ${D.config.b}`;
+  const stfT = (s) => `Bonjour ${s.n}, merci de nous aider à l'entrée de notre mariage.
+
+Ouvrez ce lien le jour J pour scanner les billets :
+${base}accueil.html#k=${s.key}
+
+Je vous donne le code à 4 chiffres de vive voix.`;
+  const LB = { list: "Pas encore de réponse", ok: "Présent", wait: "Demande à valider", no: "Absent" }, seats = (t) => D.guests.filter((g) => g.s === "ok" && g.tb === t).reduce((a, g) => a + g.p, 0);
+  async function call(d, p = {}) {
+    try {
+      const r = await rpc("inv_admin", { p_key: KEY, p_do: d || null, p });
+      $("nt").hidden = true;
+      if (r.error === "acces") {
+        $("no").hidden = false;
+        $("yes").hidden = true;
+        return r;
+      }
+      if (r.error) {
+        $("nt").hidden = false;
+        $("nt").textContent = { deux: "Deux personnes au maximum à l’accueil. Retirez-en une d’abord.", nom: "Indiquez un nom." }[r.error] || "La modification n’a pas été enregistrée.";
+        return r;
+      }
+      D = r;
+      fresh2();
+      draw2(!!d);
+      return r;
+    } catch (e) {
+      $("nt").hidden = false;
+      $("nt").textContent = "Pas de connexion. " + (d ? "La modification n’a pas été enregistrée." : "Nouvel essai dans quelques secondes.");
+      return { error: "net" };
+    }
+  }
+  const typing = () => {
+    const a = document.activeElement;
+    return a && /INPUT|SELECT/.test(a.tagName) && a.closest("#gl,#tb") || document.querySelector("#gl details[open]");
+  };
+  $("fa2").onsubmit = async (e) => {
+    e.preventDefault();
+    const n = $("an").value.trim(), dup = D.guests.some((g) => g.n.toLowerCase() === n.toLowerCase());
+    const r = await call("add", { n, max: +$("am").value });
+    if (!r.error) {
+      $("an").value = "";
+      if (dup) {
+        $("nt").hidden = false;
+        $("nt").textContent = "Attention : " + n + " est maintenant deux fois dans la liste.";
+      }
+    }
+  };
+  $("fl").onclick = (e) => {
+    const f = e.target.dataset.f;
+    if (f) {
+      filt = f;
+      draw2(true);
+    }
+  };
+  $("gl").onclick = async (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const g = D.guests.find((g2) => g2.id === +b.dataset.i), k = b.dataset.k;
+    if (k === "copy") {
+      try {
+        await navigator.clipboard.writeText(inv(g));
+        b.textContent = "Lien copié";
+      } catch (e2) {
+        b.textContent = inv(g);
+      }
+      return;
+    }
+    if (k === "remove" && b.dataset.ok !== "1") {
+      b.dataset.ok = "1";
+      b.textContent = "Toucher encore pour confirmer";
+      return;
+    }
+    call(k, { id: g.id, max: b.dataset.m });
+  };
+  $("gl").onchange = (e) => {
+    const s = e.target;
+    if (s.tagName === "SELECT") {
+      s.blur();
+      call("seat", { id: +s.dataset.i, tb: s.value });
+    }
+  };
+  const say = (m) => {
+    $("tm").hidden = false;
+    $("tm").textContent = m;
+  };
+  $("tp").onclick = () => {
+    var _a;
+    let k = D.tables.length + 1;
+    while (D.tables.some((t) => t.n === "Table " + k)) k++;
+    call("table_add", { n: "Table " + k, z: ((_a = D.tables.at(-1)) == null ? void 0 : _a.z) || 8 });
+  };
+  const del = async (id) => {
+    const t = D.tables.find((t2) => t2.id === id), n = seats(id), r = await call("table_del", { id });
+    if (!r.error) say("« " + t.n + " » est retirée." + (n ? " " + n + (n > 1 ? " places sont à replacer." : " place est à replacer.") : ""));
+  };
+  $("tl").onclick = () => D.tables.length && del(D.tables.at(-1).id);
+  $("tb").onclick = (e) => {
+    const d = e.target.dataset.d;
+    if (d) del(+d);
+  };
+  $("tb").onchange = (e) => {
+    const i = e.target;
+    if (i.dataset.n) call("table_set", { id: +i.dataset.n, n: i.value });
+    else if (i.dataset.z) call("table_set", { id: +i.dataset.z, z: Math.max(1, Math.min(60, Math.round(+i.value) || 8)) });
+  };
+  $("ftb").onclick = async () => {
+    const r = await call("place");
+    if (r.note) say((r.note.done ? r.note.done + (r.note.done > 1 ? " réponses placées. " : " réponse placée. ") : "") + (r.note.miss ? "Il manque " + r.note.miss + (r.note.miss > 1 ? " places" : " place") + " : ajoutez une table ou des places." : "Tous les invités confirmés ont une table."));
+  };
+  $("fs").onsubmit = async (e) => {
+    e.preventDefault();
+    const r = await call("staff_add", { n: $("sn").value });
+    if (!r.error) $("sn").value = "";
+  };
+  $("sl").onclick = (e) => {
+    const b = e.target.closest("[data-s]");
+    if (!b) return;
+    if (b.dataset.ok !== "1") {
+      b.dataset.ok = "1";
+      b.textContent = "Confirmer";
+      return;
+    }
+    call("staff_del", { id: +b.dataset.s });
+  };
+  $("fc").onsubmit = async (e) => {
+    e.preventDefault();
+    const r = await call("config", { config: { a: $("ca").value.trim(), b: $("cb").value.trim(), d: $("cd1").value, v: $("cv").value.trim(), l: [1, 2, 3].map((i) => $("c" + i).value.trim()) } });
+    $("cm1").textContent = r.error ? "" : "C’est enregistré. Les invités voient déjà le changement.";
+  };
+  if (KEY) call();
+  else $("no").hidden = false;
+  setInterval(() => {
+    if (KEY && !document.hidden) call();
+  }, 7e3);
+  document.addEventListener("visibilitychange", () => {
+    if (KEY && !document.hidden) call();
+  });
+}
+</script></body></html>
