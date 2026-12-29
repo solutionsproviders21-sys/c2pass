@@ -47,7 +47,7 @@ fieldset{border:0;padding:0;margin:20px 0 0}.two{display:grid;grid-template-colu
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),tnm=t=>/^table/i.test(t)?t[0].toLowerCase()+t.slice(1):'table '+t;
 const KEY=(/[#&]k=([\w-]+)/.exec(location.hash)||[])[1]||'';
 let D=null,filt='tous',seen=null,busy=false;const base=location.href.split('#')[0].replace(/[^/]*$/,'');
-const inv=g=>base+'?e='+encodeURIComponent(D.slug)+'#i='+g.tok,wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+const inv=g=>base+'index.html?e='+encodeURIComponent(D.slug)+'#i='+g.tok,wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const invT=g=>`Bonjour ${g.n}, nous avons la joie de vous inviter à notre mariage.\n\nVoici votre invitation personnelle :\n${inv(g)}\n\nElle est à votre nom et ne fonctionne que sur un seul téléphone. Merci de ne pas la partager.\n\n${D.config.a} & ${D.config.b}`;
 const stfT=s=>`Bonjour ${s.n}, merci de nous aider à l'entrée de notre mariage.\n\nOuvrez ce lien le jour J pour scanner les billets :\n${base}accueil.html#k=${s.key}\n\nJe vous donne le code à 4 chiffres de vive voix.`;
 const LB={list:'Pas encore de réponse',ok:'Présent',wait:'Demande à valider',no:'Absent'},seats=t=>D.guests.filter(g=>g.s==='ok'&&g.tb===t).reduce((a,g)=>a+g.p,0);
@@ -55,7 +55,7 @@ async function call(d,p={}){try{const r=await rpc('inv_admin',{p_key:KEY,p_do:d|
  D=r;fresh();draw(!!d);return r}catch{$('nt').hidden=false;$('nt').textContent='Pas de connexion. '+(d?'La modification n’a pas été enregistrée.':'Nouvel essai dans quelques secondes.');return{error:'net'}}}
 function fresh(){const now=new Map(D.guests.filter(g=>g.at).map(g=>[g.id,g.at]));if(seen){const n=D.guests.filter(g=>g.at&&seen.get(g.id)!==g.at);if(n.length){const g=n.at(-1);$('nw').hidden=false;$('nw').textContent=(n.length>1?n.length+' nouvelles réponses, dont ':'Nouvelle réponse : ')+g.n+(g.s==='ok'?` sera présent (${g.p} place${g.p>1?'s':''}).`:g.s==='no'?' ne pourra pas venir.':' demande une invitation.');clearTimeout(fresh.t);fresh.t=setTimeout(()=>$('nw').hidden=true,9000)}}seen=now}
 const typing=()=>{const a=document.activeElement;return a&&/INPUT|SELECT/.test(a.tagName)&&a.closest('#gl,#tb')||document.querySelector('#gl details[open]')};
-function draw(force){const G=D.guests,S=f=>G.filter(f).reduce((a,g)=>a+g.p,0),C=k=>G.filter(g=>g.s===k).length;$('no').hidden=true;$('yes').hidden=false;$('tt').textContent=D.config.a+' & '+D.config.b;$('vi').href=base+'?e='+encodeURIComponent(D.slug);
+function draw(force){const G=D.guests,S=f=>G.filter(f).reduce((a,g)=>a+g.p,0),C=k=>G.filter(g=>g.s===k).length;$('no').hidden=true;$('yes').hidden=false;$('tt').textContent=D.config.a+' & '+D.config.b;$('vi').href=base+'index.html?e='+encodeURIComponent(D.slug);
  $('st').innerHTML=[[S(g=>g.s==='ok'),'places confirmées'],[C('list'),'sans réponse'],[C('wait'),'à valider'],[S(g=>g.in),'déjà entrés']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
  $('fl').innerHTML=[['tous','Tous',G.length],['wait','À valider',C('wait')],['ok','Présents',C('ok')],['list','Sans réponse',C('list')],['no','Absents',C('no')]].map(([k,l,n])=>`<button type="button" data-f="${k}" class="${filt===k?'on':''}">${l} (${n})</button>`).join('');
  if(!force&&typing())return;const O={wait:0,ok:1,list:2,no:3};
